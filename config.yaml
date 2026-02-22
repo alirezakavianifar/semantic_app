@@ -1,0 +1,41 @@
+concepts: ["information_retrieval", "relevance", "search_engine"]
+periods:
+  P1: [2000, 2005]
+  P2: [2005, 2010]
+  P3: [2010, 2015]
+  P4: [2015, 2020]
+  P5: [2020, 2025]
+
+embeddings:
+  model: "word2vec"
+  vector_size: 200
+  window: 5
+  min_count: 5
+  epochs: 10
+  sg: 0  # 0 for CBOW, 1 for skip-gram
+
+text_fields: ["title", "abstract"]
+
+paths:
+  data_dir: "data"
+  outputs_dir: "outputs"
+  embeddings_dir: "outputs/embeddings"
+  aligned_embeddings_dir: "outputs/aligned_embeddings"
+  metrics_dir: "outputs/metrics"
+  figures_dir: "outputs/figures"
+
+preprocessing:
+  min_word_length: 2
+  top_n_phrases: 100
+  
+alignment:
+  min_anchor_freq: 10
+  min_anchor_periods: 3
+
+semantic_change:
+  top_n_neighbors: 20
+
+visualization:
+  figure_dpi: 300
+  figure_format: "png"
+
